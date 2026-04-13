@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}Agent平台{% endblock %}</title>
+    
+    <!-- 1. 引入 Tailwind 和 Stitch 专用图标库 (必须有这两行，图标才不会乱码) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+
+    <!-- 2. 补全 Stitch 专用的 Tailwind 颜色配置 (否则 bg-primary 等颜色不生效) -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f7f9fb",
+                        "primary": "#545f73",
+                        "on-primary": "#f6f7ff",
+                        "on-surface": "#2a3439",
+                        "on-surface-variant": "#566166",
+                        "primary-container": "#d8e3fb",
+                        "tertiary": "#005bc4",
+                        "surface-container-high": "#e1e9ee",
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface">
+    <div class="flex">
+        <!-- 3. 完全拷贝自 chat.html 的原始侧边栏 -->
+        <aside class="fixed left-0 top-0 h-screen flex flex-col p-4 bg-slate-100 dark:bg-slate-900 w-72 z-50">
+            <div class="flex flex-col h-full gap-8">
+                <!-- Brand -->
+                <div class="flex items-center gap-3 px-2">
+                    <div class="w-10 h-10 bg-primary flex items-center justify-center rounded-xl text-on-primary">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">smart_toy</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-800 dark:text-slate-100 leading-none">Agent平台</h1>
+                        <span class="text-xs text-on-surface-variant">The Digital Curator</span>
+                    </div>
+                </div>
+
+
+                <!-- 修改后 -->
+                <a href="/" class="flex items-center justify-center gap-2 bg-primary text-on-primary py-3 px-4 rounded-xl font-headline font-semibold transition-all active:scale-95 shadow-sm">
+                    <span class="material-symbols-outlined">add</span>
+                    新建对话
+                </a>
+
+                <!-- Navigation Cluster -->
+                <nav class="flex-1 flex flex-col gap-2 overflow-y-auto">
+                    <div class="text-xs font-bold uppercase tracking-wider text-on-surface-variant px-4 mb-2">Workspace</div>
+                    
+                    <!-- 链接跳转逻辑 -->
+                    <a class="flex items-center gap-3 px-4 py-3 {% if active_page == 'tool' %}bg-slate-200 text-slate-900{% else %}text-slate-500 hover:bg-slate-200/50{% endif %} rounded-xl font-manrope text-sm font-medium transition-colors duration-200" href="/tool">
+                        <span class="material-symbols-outlined">build</span> 工具选择
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 {% if active_page == 'knowledge' %}bg-slate-200 text-slate-900{% else %}text-slate-500 hover:bg-slate-200/50{% endif %} rounded-xl font-manrope text-sm font-medium transition-colors duration-200" href="/knowledge">
+                        <span class="material-symbols-outlined">database</span> 知识库
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 {% if active_page == 'memory' %}bg-slate-200 text-slate-900{% else %}text-slate-500 hover:bg-slate-200/50{% endif %} rounded-xl font-manrope text-sm font-medium transition-colors duration-200" href="/memory">
+                        <span class="material-symbols-outlined">cognition</span> 记忆管理
+                    </a>
+
+                    <div class="mt-8 text-xs font-bold uppercase tracking-wider text-on-surface-variant px-4 mb-2">History</div>
+                    <!-- base.html 历史记录区域 -->
+                    <div id="history-list" class="flex flex-col gap-1 px-2 text-sm text-on-surface-variant">
+                        {% for s in sessions %}
+                        <div class="group flex items-center justify-between px-4 py-2 hover:bg-surface-container-high rounded-lg cursor-pointer" 
+                            onclick="loadSession('{{ s.id }}')">
+                            <span class="truncate flex-1">{{ s.title }}</span>
+                            <button onclick="event.stopPropagation(); deleteSession('{{ s.id }}', this)" 
+                                    class="opacity-0 group-hover:opacity-100 p-1 hover:text-error transition-all">
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- 4. 内容主体区 -->
+        <main class="ml-72 flex-1 min-h-screen relative">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+<script>
+window.loadSession = window.loadSession || function () {};
+window.deleteSession = window.deleteSession || function () {};
+</script>
+</html>

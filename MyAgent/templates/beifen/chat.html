@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial Intelligence | The Digital Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#fe8983",
+                        "outline": "#717c82",
+                        "background": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "on-secondary-fixed": "#314055",
+                        "on-error-container": "#752121",
+                        "on-primary-fixed": "#354053",
+                        "inverse-on-surface": "#9a9d9f",
+                        "on-background": "#2a3439",
+                        "on-primary-fixed-variant": "#515c70",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "on-tertiary-fixed": "#000000",
+                        "tertiary-fixed-dim": "#317bef",
+                        "surface-container-highest": "#d9e4ea",
+                        "primary-container": "#d8e3fb",
+                        "on-tertiary": "#f9f8ff",
+                        "error": "#9f403d",
+                        "surface-container-low": "#f0f4f7",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-dim": "#cfdce3",
+                        "primary-fixed-dim": "#cad5ed",
+                        "on-primary-container": "#475266",
+                        "primary-dim": "#485367",
+                        "surface-tint": "#545f73",
+                        "tertiary-dim": "#004fad",
+                        "surface-variant": "#d9e4ea",
+                        "on-tertiary-fixed-variant": "#001435",
+                        "on-surface-variant": "#566166",
+                        "inverse-primary": "#dae6fe",
+                        "surface": "#f7f9fb",
+                        "secondary-container": "#d3e4fe",
+                        "on-error": "#fff7f6",
+                        "outline-variant": "#a9b4b9",
+                        "on-primary": "#f6f7ff",
+                        "on-secondary-container": "#435368",
+                        "secondary-dim": "#44546a",
+                        "secondary": "#506076",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e1e9ee",
+                        "inverse-surface": "#0b0f10",
+                        "tertiary-container": "#4388fd",
+                        "primary": "#545f73",
+                        "on-surface": "#2a3439",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary": "#f7f9ff",
+                        "surface-container": "#e8eff3",
+                        "primary-fixed": "#d8e3fb",
+                        "tertiary-fixed": "#4388fd",
+                        "error-dim": "#4e0309",
+                        "on-tertiary-container": "#000311",
+                        "tertiary": "#005bc4"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d9e4ea; border-radius: 10px; }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(247, 249, 251, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col p-4 bg-slate-100 dark:bg-slate-900 w-72 z-50">
+<div class="flex flex-col h-full gap-8">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-xl text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-slate-800 dark:text-slate-100 leading-none">Editorial Intelligence</h1>
+<span class="text-xs text-on-surface-variant">The Digital Curator</span>
+</div>
+</div>
+<!-- New Chat CTA -->
+<button class="flex items-center justify-center gap-2 bg-primary text-on-primary py-3 px-4 rounded-xl font-headline font-semibold transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                New Chat
+            </button>
+<!-- Navigation Cluster -->
+<nav class="flex-1 flex flex-col gap-2 overflow-y-auto">
+<div class="text-xs font-bold uppercase tracking-wider text-on-surface-variant px-4 mb-2">Workspace</div>
+<a class="flex items-center gap-3 px-4 py-3 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl font-manrope text-sm font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+                    Tool Selection
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-xl font-manrope text-sm font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+                    Knowledge Base
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-xl font-manrope text-sm font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+                    Custom Workflow
+                </a>
+<div class="mt-8 text-xs font-bold uppercase tracking-wider text-on-surface-variant px-4 mb-2">History</div>
+<div class="flex flex-col gap-1 px-2">
+<a class="text-sm px-4 py-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant truncate" href="#">Q3 Market Analysis Draft</a>
+<a class="text-sm px-4 py-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant truncate" href="#">Tech Trends Newsletter</a>
+<a class="text-sm px-4 py-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant truncate" href="#">Research: Cognitive UX</a>
+</div>
+</nav>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 flex flex-col min-h-screen relative">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-3 sticky top-0 z-40 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="lg:hidden">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h2 class="font-headline text-base font-semibold text-slate-900 dark:text-white">Cognitive Framework Analysis</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all opacity-90 active:scale-95">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat Conversation Area -->
+<div class="flex-1 overflow-y-auto px-6 py-10 md:px-12 lg:px-24 xl:px-48 space-y-12">
+<!-- System Greeting -->
+<div class="flex flex-col items-center text-center mb-16">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-on-surface">Good afternoon.</h3>
+<p class="text-on-surface-variant max-w-md mt-2">I've analyzed the latest datasets from your Knowledge Base. Ready to curate your next editorial piece?</p>
+</div>
+<!-- Chat Message: User -->
+<div class="flex flex-col items-end gap-2 max-w-[85%] ml-auto">
+<div class="bg-primary text-on-primary px-5 py-4 rounded-2xl rounded-tr-sm shadow-sm">
+<p class="text-sm leading-relaxed">Can you synthesize the key arguments from the 'Neural Publishing' document and cross-reference them with our current workflow efficiency metrics?</p>
+</div>
+<span class="text-[10px] text-on-surface-variant font-medium px-2">14:02 · Delivered</span>
+</div>
+<!-- Chat Message: AI -->
+<div class="flex flex-col items-start gap-4 max-w-[90%]">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 bg-tertiary rounded flex items-center justify-center text-[10px] text-white font-bold">EI</div>
+<span class="text-xs font-bold text-tertiary tracking-widest uppercase">System Intelligence</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/10 p-6 rounded-2xl rounded-tl-sm space-y-4">
+<p class="text-on-surface leading-relaxed">Based on the **Neural Publishing v2.4** document, I've identified three primary pillars that directly impact your workflow:</p>
+<!-- Bento-style Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+<div class="p-4 bg-surface-container-low rounded-xl">
+<h4 class="font-headline text-sm font-bold text-on-surface flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-lg">bolt</span>
+                                Latency Reduction
+                            </h4>
+<p class="text-xs text-on-surface-variant">The new model suggests a 40% decrease in manual curation time through automated tagging.</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<h4 class="font-headline text-sm font-bold text-on-surface flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-lg">hub</span>
+                                Semantic Mapping
+                            </h4>
+<p class="text-xs text-on-surface-variant">Cross-referencing your workflow reveals a gap in the 'Review' stage where AI-driven sanity checks could save 2 hours daily.</p>
+</div>
+</div>
+<div class="pt-2">
+<span class="text-xs text-on-surface-variant italic">Efficiency Delta: <strong class="text-tertiary font-bold">+18.4% projected</strong></span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold transition-all hover:bg-secondary-fixed">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy
+                    </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold transition-all hover:bg-secondary-fixed">
+<span class="material-symbols-outlined text-sm">refresh</span> Regenerate
+                    </button>
+</div>
+</div>
+<!-- Thinking State -->
+<div class="flex items-center gap-3 animate-pulse">
+<div class="w-6 h-6 bg-surface-container-high rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed text-xs">neurology</span>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">Curator is analyzing deeper connections...</span>
+</div>
+</div>
+<!-- Sticky Input Area -->
+<div class="sticky bottom-0 w-full px-6 py-8 bg-gradient-to-t from-surface via-surface to-transparent">
+<div class="max-w-4xl mx-auto relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-tertiary/20 to-primary/20 rounded-2xl blur opacity-25 group-focus-within:opacity-100 transition duration-1000 group-focus-within:duration-200"></div>
+<div class="relative bg-surface-container-lowest border border-outline-variant/20 rounded-2xl flex items-end p-2 gap-2 shadow-sm transition-shadow focus-within:shadow-md">
+<button class="p-3 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface py-3 resize-none font-body text-sm placeholder:text-outline-variant" placeholder="Type your editorial directive..." rows="1"></textarea>
+<div class="flex items-center gap-1 p-1">
+<button class="p-3 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center rounded-xl transition-all hover:bg-primary-dim active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-center px-4 mt-3">
+<div class="flex gap-4">
+<span class="text-[10px] text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                            GPT-4o Ready
+                        </span>
+<span class="text-[10px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">database</span>
+                            Knowledge Source: Neural Publishing
+                        </span>
+</div>
+<span class="text-[10px] text-on-surface-variant">0 / 2000 tokens</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Tool Panel -->
+<div class="fixed right-6 bottom-32 hidden xl:flex flex-col gap-3">
+<button class="w-12 h-12 glass-panel border border-outline-variant/10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-all shadow-sm hover:scale-110" title="Quick Insights">
+<span class="material-symbols-outlined">insights</span>
+</button>
+<button class="w-12 h-12 glass-panel border border-outline-variant/10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-all shadow-sm hover:scale-110" title="Source Verification">
+<span class="material-symbols-outlined">verified</span>
+</button>
+<button class="w-12 h-12 glass-panel border border-outline-variant/10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-all shadow-sm hover:scale-110" title="Export Thread">
+<span class="material-symbols-outlined">ios_share</span>
+</button>
+</div>
+</body></html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Knowledge Base - Editorial Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#fe8983",
+                        "outline": "#717c82",
+                        "background": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "on-secondary-fixed": "#314055",
+                        "on-error-container": "#752121",
+                        "on-primary-fixed": "#354053",
+                        "inverse-on-surface": "#9a9d9f",
+                        "on-background": "#2a3439",
+                        "on-primary-fixed-variant": "#515c70",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "on-tertiary-fixed": "#000000",
+                        "tertiary-fixed-dim": "#317bef",
+                        "surface-container-highest": "#d9e4ea",
+                        "primary-container": "#d8e3fb",
+                        "on-tertiary": "#f9f8ff",
+                        "error": "#9f403d",
+                        "surface-container-low": "#f0f4f7",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-dim": "#cfdce3",
+                        "primary-fixed-dim": "#cad5ed",
+                        "on-primary-container": "#475266",
+                        "primary-dim": "#485367",
+                        "surface-tint": "#545f73",
+                        "tertiary-dim": "#004fad",
+                        "surface-variant": "#d9e4ea",
+                        "on-tertiary-fixed-variant": "#001435",
+                        "on-surface-variant": "#566166",
+                        "inverse-primary": "#dae6fe",
+                        "surface": "#f7f9fb",
+                        "secondary-container": "#d3e4fe",
+                        "on-error": "#fff7f6",
+                        "outline-variant": "#a9b4b9",
+                        "on-primary": "#f6f7ff",
+                        "on-secondary-container": "#435368",
+                        "secondary-dim": "#44546a",
+                        "secondary": "#506076",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e1e9ee",
+                        "inverse-surface": "#0b0f10",
+                        "tertiary-container": "#4388fd",
+                        "primary": "#545f73",
+                        "on-surface": "#2a3439",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary": "#f7f9ff",
+                        "surface-container": "#e8eff3",
+                        "primary-fixed": "#d8e3fb",
+                        "tertiary-fixed": "#4388fd",
+                        "error-dim": "#4e0309",
+                        "on-tertiary-container": "#000311",
+                        "tertiary": "#005bc4"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col p-4 bg-slate-100 dark:bg-slate-900 w-72 hidden lg:flex z-50">
+<div class="mb-10">
+<div class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Editorial Intelligence</div>
+<div class="text-xs font-medium text-slate-500">The Digital Curator</div>
+</div>
+<button class="mb-8 w-full py-3 px-4 bg-primary text-on-primary rounded-xl font-headline font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all scale-98 active:opacity-80">
+<span class="material-symbols-outlined">add</span>
+            New Chat
+        </button>
+<nav class="flex-1 space-y-4">
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-150 dark:hover:bg-slate-800/50 transition-colors duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+                    Tool Selection
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+                    Knowledge Base
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-150 dark:hover:bg-slate-800/50 transition-colors duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+                    Custom Workflow
+                </a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-72 min-h-screen p-6 md:p-12 lg:p-16">
+<div class="max-w-4xl mx-auto">
+<!-- Page Header -->
+<div class="mb-12">
+<h1 class="text-4xl font-extrabold text-on-background tracking-tight mb-2">Knowledge Base</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl">Upload and manage your editorial corpus. Our AI processes these documents to power your research and content generation.</p>
+</div>
+<!-- Simplified Upload Section -->
+<div class="bg-surface-container-lowest rounded-xl p-1 transition-all">
+<div class="relative group cursor-pointer border-2 border-dashed border-outline-variant/30 hover:border-tertiary/40 rounded-lg p-16 flex flex-col items-center text-center transition-all bg-surface-container-low/30">
+<input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" multiple="" type="file"/>
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mb-6 text-tertiary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 300;">cloud_upload</span>
+</div>
+<h3 class="text-2xl font-bold font-headline text-on-background mb-3">Drop documents here</h3>
+<p class="text-on-surface-variant mb-8 max-w-md text-base">Upload PDF, TXT, or DOCX files for advanced indexing. Max file size: 50MB.</p>
+<button class="px-10 py-3.5 bg-secondary-container text-on-secondary-container rounded-full font-semibold hover:bg-secondary-fixed transition-colors">
+                        Browse Files
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

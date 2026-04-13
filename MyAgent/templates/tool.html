@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Tool Selection - Editorial Intelligence{% endblock %}
+
+{% block content %}
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 py-6 sticky top-0 z-40 bg-surface/80 backdrop-blur-md">
+    <div class="flex items-center gap-4">
+        <button class="lg:hidden p-2 text-on-surface">
+            <span class="material-symbols-outlined" data-icon="menu">menu</span>
+        </button>
+        <h2 class="text-xl font-black text-slate-900 font-headline tracking-tight">Tool Selection</h2>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="p-2 text-on-surface-variant opacity-90 active:scale-95 transition-all">
+            <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+        </button>
+    </div>
+</header>
+
+<!-- Tool Grid Content -->
+<div class="flex-1 px-8 md:px-16 py-8 max-w-6xl mx-auto w-full">
+    <!-- Page Header -->
+    <section class="mb-12">
+        <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-4 inline-block">Active Modules</span>
+        <h2 class="text-4xl font-extrabold text-on-surface font-headline leading-tight mb-4">Enhance Your Intelligence <br/>Workflow with Precision Tools</h2>
+        <p class="text-on-surface-variant max-w-2xl text-lg leading-relaxed">Select specialized editorial instruments to augment your AI's capabilities. These tools integrate directly into your dialogue flow.</p>
+    </section>
+
+    <!-- Tool Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Data Analysis Engine -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all flex flex-col h-full">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-2xl" data-icon="monitoring">monitoring</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input checked="" class="sr-only peer" type="checkbox"/>
+                    <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+                </label>
+            </div>
+            <h3 class="text-xl font-bold font-headline mb-2">Data Analysis Engine</h3>
+            <p class="text-on-surface-variant text-sm mb-6 flex-grow">Process massive datasets, generate visual charts, and extract statistical insights from raw files.</p>
+            <div class="flex gap-2">
+                <span class="bg-surface-container px-2 py-0.5 rounded text-[10px] font-medium text-on-surface-variant">Visualization</span>
+                <span class="bg-surface-container px-2 py-0.5 rounded text-[10px] font-medium text-on-surface-variant">Python 3.11</span>
+            </div>
+        </div>
+
+        <!-- Image Generation -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all flex flex-col h-full">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined text-2xl" data-icon="palette">palette</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input class="sr-only peer" type="checkbox"/>
+                    <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+                </label>
+            </div>
+            <h3 class="text-xl font-bold font-headline mb-2">Image Generation</h3>
+            <p class="text-on-surface-variant text-sm mb-6 flex-grow">Synthesize high-fidelity visuals and editorial illustrations from textual prompts.</p>
+        </div>
+
+        <!-- Code Interpreter -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all flex flex-col h-full">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-tertiary">
+                    <span class="material-symbols-outlined text-2xl" data-icon="terminal">terminal</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input class="sr-only peer" type="checkbox"/>
+                    <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+                </label>
+            </div>
+            <h3 class="text-xl font-bold font-headline mb-2">Code Interpreter</h3>
+            <p class="text-on-surface-variant text-sm mb-6 flex-grow">Run sandboxed logic to solve math, script automations, or debug snippets.</p>
+        </div>
+
+        <!-- Polyglot Sync -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all flex flex-col h-full">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-tertiary">
+                    <span class="material-symbols-outlined text-2xl" data-icon="translate">translate</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input checked="" class="sr-only peer" type="checkbox"/>
+                    <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+                </label>
+            </div>
+            <h3 class="text-xl font-bold font-headline mb-2">Polyglot Sync</h3>
+            <p class="text-on-surface-variant text-sm mb-6 flex-grow">Real-time localized translation supporting 95+ languages with cultural nuance.</p>
+        </div>
+
+        <!-- Web Discovery -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all flex flex-col h-full">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-tertiary">
+                    <span class="material-symbols-outlined text-2xl" data-icon="search_insights">search_insights</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input class="sr-only peer" type="checkbox"/>
+                    <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+                </label>
+            </div>
+            <h3 class="text-xl font-bold font-headline mb-2">Web Discovery</h3>
+            <p class="text-on-surface-variant text-sm mb-6 flex-grow">Real-time web crawling for factual verification and current event citations.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Simplified Footer -->
+<footer class="mt-auto px-8 py-6 border-t border-outline-variant/5">
+    <div class="flex items-center gap-2 text-[10px] font-medium text-on-surface-variant/60">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+        System Operational
+    </div>
+</footer>
+{% endblock %}

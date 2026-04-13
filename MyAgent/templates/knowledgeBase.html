@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}知识库{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-10">
+    <div class="max-w-6xl mx-auto space-y-8">
+        <div class="flex items-start justify-between gap-6">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-900">知识库</h1>
+                <p class="text-slate-500 mt-2">文件上传后会写入 COS、PostgreSQL，并切分写入 Weaviate。</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 px-5 py-4 min-w-[280px]">
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <div class="text-sm font-semibold text-slate-900">回答前查询向量库</div>
+                        <div class="text-xs text-slate-500 mt-1">开启后，聊天前会先召回知识库片段。</div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input id="knowledge-toggle" type="checkbox" class="sr-only peer">
+                        <div class="w-12 h-7 bg-slate-300 rounded-full peer peer-checked:bg-blue-600 transition-colors"></div>
+                        <div class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-8">
+            <section class="bg-white rounded-2xl border border-slate-200 p-6">
+                <h2 class="text-lg font-semibold text-slate-900">上传文档</h2>
+                <p class="text-sm text-slate-500 mt-1">当前知识库：{{ dataset.name }}</p>
+                <form id="upload-form" class="mt-5 space-y-4">
+                    <input type="hidden" name="dataset_id" value="{{ dataset.id }}">
+                    <input id="knowledge-file" name="file" type="file" class="block w-full rounded-xl border border-slate-300 p-3" accept=".txt,.md,.csv,.pdf,.docx">
+                    <button type="submit" class="px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium">上传并入库</button>
+                </form>
+                <div id="upload-status" class="mt-4 text-sm text-slate-600"></div>
+            </section>
+
+            <section class="bg-white rounded-2xl border border-slate-200 p-6">
+                <h2 class="text-lg font-semibold text-slate-900">向量检索测试</h2>
+                <div class="mt-5 flex gap-3">
+                    <input id="knowledge-search-input" type="text" placeholder="输入问题测试召回" class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm">
+                    <button id="knowledge-search-btn" type="button" class="px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-medium">检索</button>
+                </div>
+                <div id="knowledge-search-result" class="mt-5 space-y-3"></div>
+            </section>
+        </div>
+
+        <section class="bg-white rounded-2xl border border-slate-200 p-6">
+            <div class="flex items-center justify-between gap-4 mb-5">
+                <h2 class="text-lg font-semibold text-slate-900">已入库文档</h2>
+                <span class="text-sm text-slate-500">{{ documents|length }} 个文档</span>
+            </div>
+            <div id="document-list" class="space-y-4">
+                {% for doc in documents %}
+                <article class="border border-slate-200 rounded-2xl p-5">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-semibold text-slate-900">{{ doc.name }}</h3>
+                            <p class="text-xs text-slate-500 mt-1">状态：{{ doc.status }} | 创建时间：{{ doc.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                        </div>
+                        <button type="button" class="px-3 py-2 rounded-lg bg-red-50 text-red-600 text-sm font-medium hover:bg-red-100" onclick="deleteKnowledgeDocument('{{ doc.id }}')">删除</button>
+                    </div>
+                    <pre class="mt-4 whitespace-pre-wrap text-sm text-slate-700 bg-slate-50 rounded-xl p-4 max-h-80 overflow-y-auto">{{ doc.text_content }}</pre>
+                </article>
+                {% else %}
+                <div class="text-sm text-slate-500">暂无文档。</div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+(() => {
+    const storageKey = 'use_knowledge';
+    const toggle = document.getElementById('knowledge-toggle');
+    const uploadForm = document.getElementById('upload-form');
+    const uploadStatus = document.getElementById('upload-status');
+    const searchInput = document.getElementById('knowledge-search-input');
+    const searchBtn = document.getElementById('knowledge-search-btn');
+    const searchResult = document.getElementById('knowledge-search-result');
+    const datasetId = "{{ dataset.id }}";
+
+    toggle.checked = localStorage.getItem(storageKey) !== 'false';
+    toggle.addEventListener('change', () => {
+        localStorage.setItem(storageKey, String(toggle.checked));
+    });
+
+    uploadForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(uploadForm);
+        uploadStatus.textContent = '上传并入库中...';
+        try {
+            const response = await fetch('/knowledge/upload', { method: 'POST', body: formData });
+            const result = await response.json();
+            if (result.code !== 'success') throw new Error(result.message || '上传失败');
+            uploadStatus.textContent = `上传成功：${result.data.name}`;
+            window.location.reload();
+        } catch (error) {
+            uploadStatus.textContent = `上传失败：${error.message}`;
+        }
+    });
+
+    searchBtn.addEventListener('click', async () => {
+        const query = searchInput.value.trim();
+        if (!query) return;
+        searchResult.innerHTML = '<div class="text-sm text-slate-500">检索中...</div>';
+        const response = await fetch(`/knowledge/search?dataset_id=${datasetId}&query=${encodeURIComponent(query)}`);
+        const result = await response.json();
+        const items = result.data || [];
+        if (!items.length) {
+            searchResult.innerHTML = '<div class="text-sm text-slate-500">没有召回结果。</div>';
+            return;
+        }
+        searchResult.innerHTML = items.map(item => `
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                <div class="text-xs text-slate-500 mb-2">${item.metadata.document_name || '未命名文档'}</div>
+                <div class="text-sm text-slate-700 whitespace-pre-wrap">${item.content}</div>
+            </div>
+        `).join('');
+    });
+
+    window.deleteKnowledgeDocument = async (documentId) => {
+        if (!confirm('确认删除这个文档吗？会同步删除 COS、PostgreSQL 和 Weaviate 中的数据。')) return;
+        const response = await fetch(`/knowledge/documents/${documentId}`, { method: 'DELETE' });
+        const result = await response.json();
+        if (result.code !== 'success') {
+            alert(result.message || '删除失败');
+            return;
+        }
+        window.location.reload();
+    };
+})();
+</script>
+{% endblock %}

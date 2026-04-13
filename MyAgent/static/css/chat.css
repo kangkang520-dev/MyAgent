@@ -1,0 +1,95 @@
+/* static/css/chat.css */
+
+/* 1. 思考过程 (Details/Summary) 样式优化 */
+.thought-block {
+    transition: all 0.3s ease;
+}
+
+.thought-block summary {
+    cursor: pointer;
+    list-style: none;
+    outline: none;
+    user-select: none;
+}
+
+/* 隐藏默认箭头并使用我们自己的样式 */
+.thought-block summary::-webkit-details-marker {
+    display: none;
+}
+
+.thought-block[open] {
+    background-color: rgba(0, 91, 196, 0.05); /* 使用 tertiary 色的极淡背景 */
+}
+
+/* 2. 思考过程文字区域 */
+.thought-text {
+    font-family: 'ui-monospace', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    line-height: 1.6;
+    border-left: 2px solid #d1d5db; /* gray-300 */
+    padding-left: 1rem;
+}
+
+/* 3. 流式输出的光标动画 */
+.ai-content:not(:empty)::after {
+    content: '▋';
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 2px;
+    color: #005bc4; /* tertiary */
+    animation: cursor-blink 1s infinite;
+}
+
+/* 当流输出结束时，通过 JS 移除这个类或停止动画 */
+.ai-content.done::after {
+    display: none;
+}
+
+@keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* 4. 新消息滑入动画 */
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flex-col.items-start, .flex-col.items-end {
+    animation: slide-up 0.4s ease-out forwards;
+}
+
+/* 5. 聊天滚动条美化 */
+#chat-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+#chat-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#chat-container::-webkit-scrollbar-thumb {
+    background: #e1e9ee; /* surface-container-high */
+    border-radius: 10px;
+}
+
+#chat-container::-webkit-scrollbar-thumb:hover {
+    background: #d1dce3;
+}
+
+/* static/css/chat.css */
+#image-overlay {
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s ease;
+}
+
+#image-overlay img {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}对话{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+
+{% block content %}
+<header class="flex justify-between items-center w-full px-6 py-4 sticky top-0 z-40 bg-slate-50/90 backdrop-blur-md border-b border-slate-200">
+    <div>
+        <h2 class="font-headline text-base font-semibold text-slate-900">Agent 对话</h2>
+        <p class="text-xs text-slate-500 mt-1">知识库开关在“知识库”页面设置，当前状态会在这里自动生效。</p>
+    </div>
+    <div id="knowledge-mode-badge" class="text-xs px-3 py-1 rounded-full bg-slate-200 text-slate-700">知识库: 开</div>
+</header>
+
+<div id="chat-container" class="flex-1 overflow-y-auto px-6 py-10 md:px-12 lg:px-24 space-y-8">
+    <div id="chat-greeting" class="flex flex-col items-center text-center mb-16">
+        <div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-tertiary text-3xl">terminal_2</span>
+        </div>
+        <h3 class="font-headline text-2xl font-bold text-on-surface">开始对话</h3>
+        <p class="text-on-surface-variant max-w-md mt-2">支持工具调用、文件上传，以及按知识库开关决定是否先检索向量库。</p>
+    </div>
+</div>
+
+<div class="sticky bottom-0 w-full px-6 py-8 bg-background z-10">
+    <div class="max-w-4xl mx-auto relative group">
+        <div class="relative bg-white border border-slate-200 rounded-2xl flex items-end p-2 gap-2 shadow-sm focus-within:shadow-md">
+            <button id="attach-btn" type="button" class="p-3 text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">attach_file</span>
+            </button>
+            <textarea id="chat-input" class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface py-3 resize-none font-body text-sm placeholder:text-outline-variant" placeholder="输入你的问题" rows="1"></textarea>
+            <div class="flex items-center gap-1 p-1">
+                <button id="send-btn" type="button" class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center rounded-xl transition-all hover:bg-slate-700 active:scale-95">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/chat_upload_file.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
+
+
